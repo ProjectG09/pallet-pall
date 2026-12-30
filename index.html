@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏭</text></svg>">
 <title>Pellet Pal | เครื่องบรรจุเม็ดพลาสติก</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -226,7 +226,7 @@ let ac=null,sound=false;
 function tone(f,at,len){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
 const ding=()=>{tone(988,0,.25);tone(1319,.1,.35)};
 const fanfare=()=>[523,659,784,1047,784,1047,880,988,1175,1319].forEach((f,i)=>tone(f,.45+i*.16,i===9?.9:.3));
-$('snd').onclick=()=>{sound=!sound;if(sound){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();ding()}$('snd').textContent=sound?'🔊 เสียงเปิดอยู่':'🔇 เปิดเสียง';$('snd').setAttribute('aria-pressed',sound)};
+$('snd').onclick=()=>{sound=!sound;if(sound){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();ding()}$('snd').textContent=sound?'🔊 เสียงเปิดอยู่':'🔇 เปิดเสียง';$('snd').setAttribute('aria-pressed',sound)};
 function replay(el,c){el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const C=['#ff4fa3','#ffd166','#2ee6d6','#8b6cff'];for(let i=0;i<90;i++){const p=document.createElement('i');p.className='cf';p.textContent=['💖','⭐','🌸','✨','🎀','🐾'][i%6];document.body.append(p);const x=(Math.random()-.5)*innerWidth,y=-Math.random()*innerHeight*.4;p.animate([{transform:'none'},{transform:`translate(${x*.7}px,${y}px) rotate(300deg)`,offset:.35},{transform:`translate(${x}px,${innerHeight*.7}px) rotate(900deg)`,opacity:0}],{duration:1800+Math.random()*1200,easing:'ease-out'}).onfinish=()=>p.remove()}}
 const SAY={IDLE:'Zzz… พักก่อนนะ',MOVING:'กระปุกใหม่กำลังมา!',FILLING:'เติมอยู่ๆ ลุ้นๆ',DONE:'เย้! ครบเป้าแล้ว 🎉'};
